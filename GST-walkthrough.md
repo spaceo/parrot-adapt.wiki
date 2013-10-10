@@ -1,20 +1,14 @@
-
 ### Opret htdocs
-cd sites
-
-mkdir kms.dev
-
-cd kms.dev
-
-svn co svn+ssh://svnhost/data/subversion/drupal/kms/trunk/htdocs
-
-cd htdocs/sites/kms.dev/htdocs/sites/default/
-
-rm settings.php
+    cd sites
+    mkdir kms.dev
+    cd kms.dev
+    svn co svn+ssh://svnhost/data/subversion/drupal/kms/trunk/htdocs
+    cd htdocs/sites/kms.dev/htdocs/sites/default/
+    rm settings.php
 
 lav USER.settings.php
 
-ln -s USER.settings.php settings.php
+    ln -s USER.settings.php settings.php
 
 vim USER.settings.php:
 
@@ -32,31 +26,36 @@ vim USER.settings.php:
        ),
 
 ### Drush make
-cd PARROT_ADAPT_DIR/sites/kms.dev/htdocs/profiles/kms
+    cd PARROT_ADAPT_DIR/sites/kms.dev/htdocs/profiles/kms
+    drush make kms.start.make htdocs
 
-drush make kms.start.make htdocs
-
-cp -r htdocs/* ../../
-
-cp -r htdocs/.htaccess ../../
-
-rm -rf htdocs
+    cp -r htdocs/* ../../
+    cp -r htdocs/.htaccess ../../
+    rm -rf htdocs
 
 ### Opret db
-cd PARROT_ADAPT_DIR
-
-scp salvia:/home/drupal/kms.dev/sql/kms_live.sql .
+    cd PARROT_ADAPT_DIR
+    scp salvia:/home/drupal/kms.dev/sql/kms_live.sql .
 
 vagrant ssh:
 
-pg_restore -i -h localhost -U vagrant -d gst -v "/vagrant/kms_live.sql"
+    pg_restore -i -h localhost -U vagrant -d gst -v "/vagrant/kms_live.sql"
+
+### Små db justeringer
+vagrant ssh:
+
+    sudo su postgres && psql
+
+    ALTER DATABASE gst SET bytea_output = 'escape';
+    
+    ALTER DATABASE gst OWNER TO vagrant;
 
 ## Sync files
 på egen maskine:
 
-cd PARROT_ADAPT_DIR
+    cd PARROT_ADAPT_DIR
 
-rsync -avz salvia:/home/drupal/kms.dev/htdocs/sites/default/files/ sites/kms.dev/htdocs/sites/default/files/
+    rsync -avz salvia:/home/drupal/kms.dev/htdocs/sites/default/files/ sites/kms.dev/htdocs/sites/default/files/
 
 ### Initiate
-vagrant provision
+    vagrant provision
