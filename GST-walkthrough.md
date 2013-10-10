@@ -1,5 +1,4 @@
 
-
 ### Opret htdocs
 cd sites
 
@@ -44,19 +43,13 @@ cp -r htdocs/.htaccess ../../
 rm -rf htdocs
 
 ### Opret db
-ssh salvia:
-
-/home/drupal/kms.dev/scripts/sql/db-dump dev
-
-på egen maskine:
-
 cd PARROT_ADAPT_DIR
 
-scp salvia:/tmp/kms_dev.sql .
+scp salvia:/home/drupal/kms.dev/sql/kms_live.sql .
 
 vagrant ssh:
 
-pg_restore -i -h localhost -U vagrant -d gst -v "/vagrant/kms_dev.sql"
+pg_restore -i -h localhost -U vagrant -d gst -v "/vagrant/kms_live.sql"
 
 ## Sync files
 på egen maskine:
