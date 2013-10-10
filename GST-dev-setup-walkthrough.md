@@ -1,5 +1,7 @@
+_Følgende walkthrough er baseret på at 'vagrant up' er gennemført._
+
 ### Opret htdocs
-    cd sites
+    cd PARROT_ADAPT_DIR/sites
     mkdir kms.dev
     cd kms.dev
     svn co svn+ssh://svnhost/data/subversion/drupal/kms/trunk/htdocs
