@@ -53,7 +53,7 @@ vagrant ssh:
     
     ALTER DATABASE gst OWNER TO vagrant;
 
-## Sync files
+### Sync files
 på egen maskine:
 
     cd PARROT_ADAPT_DIR
@@ -62,3 +62,7 @@ på egen maskine:
 
 ### Initiate
     vagrant provision
+
+### Ret /etc/hosts
+vim /etc/hosts:
+    127.0.0.1 kms.dev
