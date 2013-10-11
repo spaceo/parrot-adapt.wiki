@@ -5,7 +5,7 @@ _Følgende walkthrough er baseret på at 'vagrant up' er gennemført._
     mkdir kms.dev
     cd kms.dev
     svn co svn+ssh://svnhost/data/subversion/drupal/kms/trunk/htdocs
-    cd htdocs/sites/kms.dev/htdocs/sites/default/
+    cd htdocs/sites/default/
     rm settings.php
 
 lav USER.settings.php
