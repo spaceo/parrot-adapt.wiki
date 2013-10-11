@@ -65,4 +65,5 @@ på egen maskine:
 
 ### Ret /etc/hosts
 vim /etc/hosts:
+
     127.0.0.1 kms.dev
