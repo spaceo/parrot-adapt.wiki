@@ -42,6 +42,7 @@ vim USER.settings.php:
 vagrant ssh:
 
     pg_restore -i -h localhost -U vagrant -d gst -v "/vagrant/kms_live.sql"
+(default pw: vagrant)
 
 ### Små db justeringer
 vagrant ssh:
