@@ -67,3 +67,9 @@ på egen maskine:
 vim /etc/hosts:
 
     127.0.0.1 kms.dev
+
+### Setup oracle
+Create a new vagrant setup outside this setup:
+    git clone git@github.com:spaceo/vagrant-ubuntu-oracle-xe-gst.git
+    cd vagrant-ubuntu-oracle-xe-gst
+    vagrant up
