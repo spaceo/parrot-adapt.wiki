@@ -79,3 +79,7 @@ Create a new vagrant project outside this setup:
 Download [Oracle Database 11g Express Edition] for Linux x64. Place the file oracle-xe-11.2.0-1.0.x86_64.rpm.zip in the directory modules/oracle/files of the project
 
     vagrant up
+
+After provisioning the db server should be reachable at 192.168.50.5:1521.
+A connection example:
+    kf_download_test/kf_download_testr@//192.168.50.5:1521/XE
