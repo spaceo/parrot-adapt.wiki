@@ -81,5 +81,7 @@ Download [Oracle Database 11g Express Edition] for Linux x64. Place the file ora
     vagrant up
 
 After provisioning the db server should be reachable at 192.168.50.5:1521.
+
 A connection example:
+
     kf_download_test/kf_download_testr@//192.168.50.5:1521/XE
