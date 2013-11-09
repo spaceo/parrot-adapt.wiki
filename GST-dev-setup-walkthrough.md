@@ -65,14 +65,17 @@ på egen maskine:
 
 ### Ret /etc/hosts
 vim /etc/hosts:
-
     127.0.0.1 kms.dev
 
 ### Install Oracle Instant client plus php oci extension
-Download [Oracle Database 11g Express Edition] for Linux x64. Place the file `oracle-xe-11.2.0-1.0.x86_64.rpm.zip` in the directory `modules/oracle/files` of this project
-
+Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
+ 
 ### Setup Oracle db server
-Create a new vagrant setup outside this setup:
+Create a new vagrant project outside this setup:
     git clone git@github.com:spaceo/vagrant-ubuntu-oracle-xe-gst.git
+    
     cd vagrant-ubuntu-oracle-xe-gst
+
+Download [Oracle Database 11g Express Edition] for Linux x64. Place the file oracle-xe-11.2.0-1.0.x86_64.rpm.zip in the directory modules/oracle/files of the project
+
     vagrant up
