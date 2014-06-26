@@ -1,4 +1,21 @@
-_Følgende walkthrough er baseret på at 'vagrant up' er gennemført._
+### Install Oracle Instant client plus php oci extension
+Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm  oracle-instantclient11.2-sqlplus-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
+ 
+### Setup Oracle db server
+Create a new vagrant project outside this setup:
+    git clone git@github.com:spaceo/vagrant-ubuntu-oracle-xe-gst.git
+    
+    cd vagrant-ubuntu-oracle-xe-gst
+
+Download [Oracle Database 11g Express Edition] for Linux x64. Place the file oracle-xe-11.2.0-1.0.x86_64.rpm.zip in the directory modules/oracle/files of the project
+
+    vagrant up
+
+After provisioning the db server should be reachable at 192.168.50.5:1521.
+
+A connection example:
+
+    kf_download_test/kf_download_test@//192.168.50.5:1521/XE
 
 ### Opret htdocs
     cd PARROT_ADAPT_DIR/sites
@@ -47,7 +64,7 @@ vagrant ssh:
 ### Små db justeringer
 vagrant ssh:
 
-    sudo su postgres && psql
+    sudo -u postgres psql
 
     ALTER DATABASE gst SET bytea_output = 'escape';
     
@@ -67,21 +84,3 @@ på egen maskine:
 vim /etc/hosts:
     127.0.0.1 kms.dev
 
-### Install Oracle Instant client plus php oci extension
-Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm  oracle-instantclient11.2-sqlplus-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
- 
-### Setup Oracle db server
-Create a new vagrant project outside this setup:
-    git clone git@github.com:spaceo/vagrant-ubuntu-oracle-xe-gst.git
-    
-    cd vagrant-ubuntu-oracle-xe-gst
-
-Download [Oracle Database 11g Express Edition] for Linux x64. Place the file oracle-xe-11.2.0-1.0.x86_64.rpm.zip in the directory modules/oracle/files of the project
-
-    vagrant up
-
-After provisioning the db server should be reachable at 192.168.50.5:1521.
-
-A connection example:
-
-    kf_download_test/kf_download_test@//192.168.50.5:1521/XE
