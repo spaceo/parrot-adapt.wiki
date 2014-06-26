@@ -1,5 +1,6 @@
 ### Install vagrant plugins
 vagrant plugin install vagrant-cachier
+
 vagrant plugin install vagrant-vbguest
 
 ### Install Oracle Instant client plus php oci extension
