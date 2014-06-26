@@ -68,7 +68,7 @@ vim /etc/hosts:
     127.0.0.1 kms.dev
 
 ### Install Oracle Instant client plus php oci extension
-Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
+Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm  oracle-instantclient11.2-sqlplus-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
  
 ### Setup Oracle db server
 Create a new vagrant project outside this setup:
