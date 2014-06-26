@@ -1,3 +1,7 @@
+### Install vagrant plugins
+vagrant plugin install vagrant-cachier
+vagrant plugin install vagrant-vbguest
+
 ### Install Oracle Instant client plus php oci extension
 Download oracle-instantclient11.2-basic-11.2.0.3.0-1.i386.rpm  oracle-instantclient11.2-sqlplus-11.2.0.3.0-1.i386.rpm and oracle-instantclient11.2-devel-11.2.0.3.0-1.i386.rpm and place them into modules/oci8/files
  
