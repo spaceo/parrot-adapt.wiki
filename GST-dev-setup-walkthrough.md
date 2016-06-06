@@ -22,6 +22,10 @@ A connection example:
 
     kf_download_test/kf_download_test@//192.168.50.5:1521/XE
 
+### Setup Drupal/Postgres box
+    Clone this repository. Cd into the checkout an run:
+    vagrant up
+
 ### Opret htdocs
     cd PARROT_ADAPT_DIR/sites
     mkdir kms.dev
